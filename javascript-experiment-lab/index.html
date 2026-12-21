@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section" id="dashboard">
+            <div>
+                <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                <h1>Student performance,<br>organised.</h1>
+                <p class="welcome-description">
+                    Manage student records, monitor academic performance
+                    and keep important information in one place.
+                </p>
+            </div>
+
+            <div class="welcome-mark">SR.</div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="summary">
+
+            <div class="stat-card">
+                <p class="stat-label">TOTAL STUDENTS</p>
+                <h2 id="totalStudents">0</h2>
+                <span>Registered records</span>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">AVERAGE MARK</p>
+                <h2 id="averageMark">0</h2>
+                <span>Overall performance</span>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">HIGHEST MARK</p>
+                <h2 id="highestMark">0</h2>
+                <span>Top achievement</span>
+            </div>
+
+        </section>
+
+        <!-- Add Student -->
+        <section class="content-panel" id="add-student">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEW ENTRY</p>
+                    <h2>Add a student</h2>
+                </div>
+                <span class="section-number">01</span>
+            </div>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="studentName">Student name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentSubject">Subject</label>
+                        <input
+                            type="text"
+                            id="studentSubject"
+                            placeholder="Enter subject"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentMark">Mark</label>
+                        <input
+                            type="number"
+                            id="studentMark"
+                            placeholder="0 - 100"
+                            min="0"
+                            max="100"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Add Student <span>＋</span>
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Student Records -->
+        <section class="content-panel" id="student-records">
+
+            <div class="section-heading records-heading">
+                <div>
+                    <p class="eyebrow">STUDENT DATABASE</p>
+                    <h2>Academic records</h2>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search students..."
+                    >
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>STUDENT NAME</th>
+                            <th>SUBJECT</th>
+                            <th>MARK</th>
+                            <th>GRADE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- File Management -->
+        <section class="content-panel file-panel" id="file-management">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DATA MANAGEMENT</p>
+                    <h2>Import and export</h2>
+                </div>
+                <span class="section-number">02</span>
+            </div>
+
+            <div class="file-actions">
+
+                <div>
+                    <h3>Export student records</h3>
+                    <p>Save your records as a JSON file.</p>
+                    <button type="button" id="exportBtn" class="secondary-btn">
+                        Export JSON
+                    </button>
+                </div>
+
+                <div class="file-divider"></div>
+
+                <div>
+                    <h3>Import student records</h3>
+                    <p>Upload an existing JSON file.</p>
+                    <input
+                        type="file"
+                        id="importFile"
+                        accept=".json,application/json"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Message -->
+        <p id="message"></p>
+
+        <!-- Footer -->
+        <footer>
+            <span>STUDENT RECORD EXPLORER</span>
+            <span>Built with HTML · CSS · JavaScript</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

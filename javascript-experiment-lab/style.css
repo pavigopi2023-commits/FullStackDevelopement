@@ -1,0 +1,591 @@
+
+/* =====================================
+   STUDENT RECORD EXPLORER
+   Modern Academic Workspace
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #f5f5ef;
+    --surface: #ffffff;
+    --surface-soft: #eff1e9;
+    --forest: #263b30;
+    --forest-light: #365443;
+    --sage: #a8bd9b;
+    --text: #26332b;
+    --muted: #7d887e;
+    --border: #e3e6dd;
+    --danger: #a64e4e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+.top-nav {
+    height: 76px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--forest);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--forest);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #69766c;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--forest);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: 38px auto;
+}
+
+/* WELCOME */
+
+.welcome-mark {
+    display: none;
+}
+
+.eyebrow {
+    color: #849b83;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.welcome-section .eyebrow {
+    color: #bdcdb2;
+}
+
+.welcome-section h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.welcome-description {
+    color: #d0d9d0;
+    font-size: 13px;
+    max-width: 470px;
+}
+
+.welcome-mark {
+    font-family: 'Manrope', sans-serif;
+    font-size: 100px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.09);
+    padding-right: 20px;
+}
+
+/* STATISTICS */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px 25px;
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    color: var(--forest);
+    margin: 7px 0 0;
+}
+
+.stat-card span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* CONTENT PANELS */
+
+.content-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    color: var(--forest);
+}
+
+.section-number {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    color: #d7dfd3;
+    font-weight: 800;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 0.7fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #536257;
+}
+
+input {
+    font-family: inherit;
+}
+
+.form-group input,
+.search-box input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    background: #fafbf8;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.form-group input:focus,
+.search-box input:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(168,189,155,0.15);
+}
+
+.primary-btn {
+    background: var(--forest);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 19px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: var(--forest-light);
+}
+
+.primary-btn span {
+    margin-left: 8px;
+}
+
+/* SEARCH */
+
+.records-heading {
+    gap: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 250px;
+    border: 1px solid var(--border);
+    background: #fafbf8;
+    border-radius: 7px;
+    padding-left: 12px;
+}
+
+.search-box span {
+    font-size: 22px;
+    color: var(--muted);
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f3f5ef;
+}
+
+th {
+    padding: 14px 13px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #758174;
+    font-weight: 700;
+}
+
+td {
+    padding: 15px 13px;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0e9;
+}
+
+tbody tr:hover {
+    background: #fafbf8;
+}
+
+/* GRADE BADGES */
+
+.grade-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.grade-a\+ {
+    background: #e5f0df;
+    color: #426a3c;
+}
+
+.grade-a {
+    background: #e6eee8;
+    color: #426b53;
+}
+
+.grade-b {
+    background: #f2efdc;
+    color: #82723c;
+}
+
+.grade-c {
+    background: #f6eadb;
+    color: #98683b;
+}
+
+.grade-d {
+    background: #f5e5df;
+    color: #a15c46;
+}
+
+.grade-needs-practice {
+    background: #f5e2e2;
+    color: #a34d4d;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid #e5caca;
+    color: var(--danger);
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #f9eeee;
+}
+
+/* FILE MANAGEMENT */
+
+.file-actions {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.file-actions h3 {
+    font-size: 14px;
+    color: var(--forest);
+    margin-bottom: 5px;
+}
+
+.file-actions p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.file-divider {
+    width: 1px;
+    height: 100px;
+    background: var(--border);
+}
+
+.secondary-btn {
+    border: 1px solid var(--forest);
+    color: var(--forest);
+    background: transparent;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secondary-btn:hover {
+    background: var(--forest);
+    color: white;
+}
+
+#importFile {
+    max-width: 100%;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* MESSAGES AND FOOTER */
+
+#message {
+    min-height: 25px;
+    color: var(--forest-light);
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    margin-top: 35px;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .top-nav {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .welcome-mark {
+        font-size: 65px;
+    }
+}
+
+@media (max-width: 580px) {
+
+    .top-nav {
+        height: auto;
+        padding: 15px 4%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .welcome-section {
+        padding: 28px 23px;
+    }
+
+    .welcome-mark {
+        display: none;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .records-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .file-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .file-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+/* Vertical Add Student Form */
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 650px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+}
+
+.primary-btn {
+    margin-top: 5px;
+    min-width: 140px;
+}
+/* Active Section Highlight */
+
+.content-panel {
+    border: 1px solid var(--border);
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-panel.section-active {
+    border: 1px solid #789875;
+    box-shadow: 0 0 0 3px rgba(120, 152, 117, 0.12);
+}
+/* Highlight section when mouse moves over it */
+
+.content-panel {
+    border: 1px solid var(--border);
+    transition: all 0.25s ease;
+}
+
+.content-panel:hover {
+    border: 1px solid #789875;
+    box-shadow: 0 4px 18px rgba(38, 59, 48, 0.10);
+    transform: translateY(-2px);
+}
